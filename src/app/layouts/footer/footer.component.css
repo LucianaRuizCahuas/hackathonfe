@@ -1,23 +1,58 @@
-.footer {
-  background: #0d47a1;
-  color: #fff;
-  padding: 30px 0;
+/* Archivo: src/app/layouts/footer/footer.component.css */
+
+/* Estilos del Footer: Ahora con fondo oscuro */
+.custom-footer {
+    /* 🛑 CAMBIO CLAVE: Usamos un color de fondo oscuro (como el thead de tu tabla) */
+    background-color: #343a40; 
+    /* El texto debe ser claro para contrastar */
+    color: #f8f9fa; 
+    
+    /* Mantenemos el borde superior primario para conexión visual */
+    border-top: 3px solid #007bff; 
+    padding-top: 20px;
+    padding-bottom: 20px;
 }
-.footer .container {
-  width: 90%;
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+
+.footer-text {
+    font-size: 1rem;
+    font-weight: 600;
 }
-.footer .socials a img {
-  width: 24px;
-  margin: 0 5px;
-  filter: brightness(0) invert(1);
-  transition: transform .3s;
+
+.footer-info {
+    font-size: 0.85rem;
+    /* Usamos un color ligeramente más claro que el fondo oscuro */
+    color: #adb5bd; 
 }
-.footer .socials a img:hover {
-  transform: scale(1.2);
+
+.footer-social-label {
+    font-weight: 700;
+    color: #ffffff; /* Texto blanco */
+    font-size: 1.05rem;
+}
+
+/* Estilos de Iconos Sociales */
+.social-icon {
+    display: inline-block;
+    margin-left: 18px;
+    /* 🛑 CAMBIO: Los íconos son blancos en estado normal */
+    color: #ffffff; 
+    transition: color 0.3s, transform 0.2s;
+}
+
+.social-icon:hover {
+    text-decoration: none;
+    transform: translateY(-2px); 
+}
+
+/* Los colores de hover se mantienen para branding */
+.facebook-color:hover {
+    color: #3b5998; 
+}
+
+.twitter-color:hover {
+    color: #00acee; 
+}
+
+.instagram-color:hover {
+    color: #e4405f; 
 }

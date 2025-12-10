@@ -1,4 +1,28 @@
 {
+  "name": "hackathonfron",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.6.1",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 0.0.0.0 --disable-host-check",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "serve:ssr:hackathonfron": "node dist/hackathonfron/server/server.mjs"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
   "dependencies": {
     "@angular/common": "^20.3.2",
     "@angular/core": "^20.3.2",
@@ -9,6 +33,10 @@
     "zone.js": "^0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^20.3.3"
+    "@angular-devkit/build-angular": "^20.3.3",
+    "@types/jest": "^30.0.0",
+    "@angular/cli": "^20.3.3",
+    "@angular/compiler-cli": "^20.3.3",
+    "typescript": "~5.5.0"
   }
 }

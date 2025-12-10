@@ -1,45 +1,75 @@
-/* Contenedor principal */
-.header {
-  background: linear-gradient(90deg, #2563eb, #4f46e5, #9333ea); /* azul a morado */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 1rem 0;
+/* Archivo: src/app/layouts/header/header.component.css */
+
+/* Contenedor Principal (INCLUYE CORRECCIONES PARA ELIMINAR FRANJA BLANCA) */
+.custom-header {
+    background-color: #007bff !important; /* Azul Primario */
+    border-bottom: 3px solid #0056b3; 
+    
+    /* 🛑 CORRECCIÓN DE FRANJA CLAVE: Eliminar cualquier espacio externo o borde residual */
+    margin: 0 !important; 
+    border-top: none !important;
+    box-shadow: none !important; /* Anula cualquier sombra que pueda causar la franja */
+    
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+    /* Asegura que si usa sticky-top, se adhiera estrictamente al borde superior */
+    top: 0 !important;
 }
 
-/* Alineación de logo y menú */
-.header .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* 🛑 CORRECCIÓN ADICIONAL: Si usas la clase Bootstrap shadow-lg en el HTML */
+.shadow-lg {
+    box-shadow: none !important;
 }
 
-/* Logo */
-.logo {
-  color: #ffffff;
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 1px;
+
+/* Título/Logo del Sistema */
+.logo-text {
+    color: #fff !important; 
+    letter-spacing: 0.5px; /* Pequeño espaciado para un look premium */
 }
 
-/* Menú */
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 2rem;
-  margin: 0;
-  padding: 0;
+.logo-text:hover {
+    color: #ced4da !important; 
 }
 
-.nav-links li a {
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.3s ease;
+/* Enlaces de Navegación */
+.menu-link {
+    font-weight: 500;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9) !important; 
+    transition: all 0.3s ease-in-out;
+    border-radius: 50px; /* Forma de píldora para el fondo */
+    padding: 8px 15px; /* Relleno cómodo */
+    margin: 0 5px; /* Separación entre botones */
 }
 
-.nav-links li a:hover {
-  color: #fbbf24; /* amarillo dorado al pasar */
+/* Efecto Hover y Estado Activo */
+.menu-link:hover {
+    color: #007bff !important; /* El texto se vuelve azul primario */
+    background-color: #ffffff; /* El fondo se vuelve blanco */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* Sombra suave para un efecto flotante */
+}
+
+.menu-link.active {
+    color: #007bff !important; 
+    background-color: #ffffff; 
+    font-weight: 600;
+}
+
+/* Estilo para íconos */
+.menu-link i {
+    margin-right: 8px;
+}
+
+/* Asegura que el color de los íconos sea el mismo que el del texto */
+.menu-link.active i {
+    color: #007bff !important;
+}
+
+@media (min-width: 992px) {
+    /* Ajustes para escritorio */
+    .navbar-nav {
+        gap: 5px; /* Espacio uniforme entre elementos */
+    }
 }

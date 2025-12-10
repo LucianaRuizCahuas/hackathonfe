@@ -1,0 +1,320 @@
+<div class="container my-5">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🧑‍🤝‍🧑 Gestión de Corresponsales</h2>
+        <button 
+            class="btn btn-danger" 
+            (click)="descargarReporte()" 
+            title="Genera el reporte PDF de corresponsales activos"
+        >
+            <i class="bi bi-file-pdf"></i> Generar Reporte PDF
+        </button>
+    </div>
+
+    <hr>
+    
+    <div class="card shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h5>➕ Registrar Nuevo Corresponsal</h5>
+        </div>
+        <div class="card-body">
+            
+            <form #corresponsalForm="ngForm" (ngSubmit)="crearCorresponsal(corresponsalForm)">
+                
+                <div class="row g-3">
+                    
+                    <div class="col-md-6">
+                        <label for="firstName" class="form-label">Nombre *</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="firstName"
+                            name="firstName" 
+                            [(ngModel)]="nuevoCorresponsal.firstName"
+                            required 
+                            minlength="3"
+                            maxlength="45"
+                            #firstName="ngModel"
+                            [ngClass]="{'is-invalid': firstName.invalid && (firstName.dirty || firstName.touched)}"
+                        >
+                        <div *ngIf="firstName.invalid && (firstName.dirty || firstName.touched)" class="invalid-feedback">
+                            <div *ngIf="firstName.errors?.['required']">El nombre es obligatorio.</div>
+                            <div *ngIf="firstName.errors?.['minlength']">Debe tener al menos 3 caracteres.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="lastName" class="form-label">Apellido *</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="lastName"
+                            name="lastName" 
+                            [(ngModel)]="nuevoCorresponsal.lastName"
+                            required 
+                            maxlength="45"
+                            #lastName="ngModel"
+                            [ngClass]="{'is-invalid': lastName.invalid && (lastName.dirty || lastName.touched)}"
+                        >
+                        <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched)" class="invalid-feedback">
+                            <div *ngIf="lastName.errors?.['required']">El apellido es obligatorio.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="documentType" class="form-label">Tipo Documento *</label>
+                        <select 
+                            class="form-select" 
+                            id="documentType"
+                            name="documentType"
+                            [(ngModel)]="nuevoCorresponsal.documentType"
+                            required
+                            #documentType="ngModel"
+                            [ngClass]="{'is-invalid': documentType.invalid && (documentType.dirty || documentType.touched)}"
+                        >
+                            <option [ngValue]="undefined" disabled>Seleccione...</option> 
+                            <option value="DNI">DNI</option>
+                            <option value="PAS">Pasaporte</option>
+                            <option value="CE">Carné Extranjería</option>
+                        </select>
+                        <div *ngIf="documentType.invalid && (documentType.dirty || documentType.touched)" class="invalid-feedback">
+                            El tipo de documento es obligatorio.
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="documentNumber" class="form-label">N° Documento *</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="documentNumber"
+                            name="documentNumber" 
+                            [(ngModel)]="nuevoCorresponsal.documentNumber"
+                            required 
+                            pattern="^[0-9]+$" 
+                            minlength="8"
+                            maxlength="20"
+                            #documentNumber="ngModel"
+                            [ngClass]="{'is-invalid': documentNumber.invalid && (documentNumber.dirty || documentNumber.touched)}"
+                        >
+                        <div *ngIf="documentNumber.invalid && (documentNumber.dirty || documentNumber.touched)" class="invalid-feedback">
+                            <div *ngIf="documentNumber.errors?.['required']">El número de documento es obligatorio.</div>
+                            <div *ngIf="documentNumber.errors?.['pattern']">Solo se permiten dígitos numéricos.</div>
+                            <div *ngIf="documentNumber.errors?.['minlength'] || documentNumber.errors?.['maxlength']">Debe tener entre 8 y 20 dígitos.</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="ubigeoCode" class="form-label">Código Ubigeo *</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="ubigeoCode"
+                            name="ubigeoCode" 
+                            [(ngModel)]="nuevoCorresponsal.ubigeo.code" 
+                            required
+                            maxlength="6"
+                            pattern="^[0-9]+$"
+                            #ubigeoCode="ngModel" 
+                            [ngClass]="{'is-invalid': ubigeoCode.invalid && (ubigeoCode.dirty || ubigeoCode.touched)}"
+                        >
+                        <div *ngIf="ubigeoCode.invalid && (ubigeoCode.dirty || ubigeoCode.touched)" class="invalid-feedback">
+                            <div *ngIf="ubigeoCode.errors?.['required']">El código ubigeo es obligatorio.</div>
+                            <div *ngIf="ubigeoCode.errors?.['pattern']">El código debe ser numérico.</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success" [disabled]="corresponsalForm.invalid">
+                        <i class="bi bi-plus-circle"></i> Registrar
+                    </button>
+                    <button type="button" class="btn btn-secondary ms-2" (click)="corresponsalForm.resetForm()">
+                        <i class="bi bi-eraser"></i> Limpiar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+            <h5>📋 Listado de Corresponsales</h5>
+        </div>
+        <div class="card-body">
+            
+            <div *ngIf="cargando" class="text-center p-5">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p>Cargando datos...</p>
+            </div>
+            
+            <table *ngIf="!cargando && corresponsales.length > 0" class="table table-hover table-striped table-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombres</th>
+                        <th>Documento</th>
+                        <th>Ubigeo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let c of corresponsales" [class.table-danger]="esInactivo(c)">
+                        <td>{{ c.id }}</td>
+                        <td>{{ c.firstName }} {{ c.lastName }}</td>
+                        <td>{{ c.documentType }} - {{ c.documentNumber }}</td>
+                        <td>{{ c.ubigeo.code }}</td> 
+                        <td>
+                            <span *ngIf="esActivo(c)" class="badge bg-success"><i class="bi bi-check-circle"></i> ACTIVO (A)</span>
+                            <span *ngIf="esInactivo(c)" class="badge bg-danger"><i class="bi bi-x-octagon"></i> INACTIVO (I)</span>
+                        </td>
+                        <td>
+                            <button *ngIf="esActivo(c)" class="btn btn-sm btn-info me-2" (click)="iniciarEdicion(c)" title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button *ngIf="esActivo(c)" class="btn btn-sm btn-warning" (click)="eliminar(c.id)" title="Eliminación Lógica">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                            <button *ngIf="esInactivo(c)" class="btn btn-sm btn-success" (click)="restaurar(c.id)" title="Restaurar Registro">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div *ngIf="!cargando && corresponsales.length === 0" class="alert alert-info text-center">
+                No se encontraron corresponsales registrados.
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true" *ngIf="editandoCorresponsal">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="editModalLabel">✏️ Editar Corresponsal: {{ editandoCorresponsal.firstName }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="cancelarEdicion()"></button>
+                </div>
+                <form #editForm="ngForm" (ngSubmit)="actualizarEdicion()">
+                    <div class="modal-body">
+                        <input type="hidden" name="id" [(ngModel)]="editandoCorresponsal.id">
+                        
+                        <div class="row g-3">
+                            
+                            <div class="col-md-6">
+                                <label for="editFirstName" class="form-label">Nombre *</label>
+                                <input type="text" 
+                                    id="editFirstName" 
+                                    name="editFirstName" 
+                                    class="form-control"
+                                    [(ngModel)]="editandoCorresponsal.firstName" 
+                                    required 
+                                    minlength="3"
+                                    #editFirstName="ngModel"
+                                    [ngClass]="{'is-invalid': editFirstName.invalid && (editFirstName.dirty || editFirstName.touched)}"
+                                >
+                                <div *ngIf="editFirstName.invalid && (editFirstName.dirty || editFirstName.touched)" class="invalid-feedback">
+                                    <div *ngIf="editFirstName.errors?.['required']">El nombre es obligatorio.</div>
+                                    <div *ngIf="editFirstName.errors?.['minlength']">Debe tener al menos 3 caracteres.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="editLastName" class="form-label">Apellido *</label>
+                                <input type="text" 
+                                    id="editLastName" 
+                                    name="editLastName" 
+                                    class="form-control"
+                                    [(ngModel)]="editandoCorresponsal.lastName" 
+                                    required
+                                    #editLastName="ngModel"
+                                    [ngClass]="{'is-invalid': editLastName.invalid && (editLastName.dirty || editLastName.touched)}"
+                                >
+                                <div *ngIf="editLastName.invalid && (editLastName.dirty || editLastName.touched)" class="invalid-feedback">
+                                    <div *ngIf="editLastName.errors?.['required']">El apellido es obligatorio.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editDocumentType" class="form-label">Tipo Doc. *</label>
+                                <select id="editDocumentType" 
+                                    name="editDocumentType"
+                                    class="form-select"
+                                    [(ngModel)]="editandoCorresponsal.documentType"
+                                    required
+                                    #editDocumentType="ngModel"
+                                    [ngClass]="{'is-invalid': editDocumentType.invalid && (editDocumentType.dirty || editDocumentType.touched)}"
+                                >
+                                    <option value="DNI">DNI</option>
+                                    <option value="PAS">Pasaporte</option>
+                                    <option value="CE">Carné Extranjería</option>
+                                </select>
+                                <div *ngIf="editDocumentType.invalid && (editDocumentType.dirty || editDocumentType.touched)" class="invalid-feedback">
+                                    El tipo de documento es obligatorio.
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editDocumentNumber" class="form-label">N° Documento *</label>
+                                <input type="text" 
+                                    id="editDocumentNumber" 
+                                    name="editDocumentNumber" 
+                                    class="form-control"
+                                    [(ngModel)]="editandoCorresponsal.documentNumber"
+                                    required
+                                    pattern="^[0-9]+$" 
+                                    minlength="8"
+                                    #editDocumentNumber="ngModel"
+                                    [ngClass]="{'is-invalid': editDocumentNumber.invalid && (editDocumentNumber.dirty || editDocumentNumber.touched)}"
+                                >
+                                <div *ngIf="editDocumentNumber.invalid && (editDocumentNumber.dirty || editDocumentNumber.touched)" class="invalid-feedback">
+                                    <div *ngIf="editDocumentNumber.errors?.['required']">El número de documento es obligatorio.</div>
+                                    <div *ngIf="editDocumentNumber.errors?.['pattern']">Solo se permiten dígitos numéricos.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editUbigeoCode" class="form-label">Código Ubigeo *</label>
+                                <input type="text" 
+                                    id="editUbigeoCode" 
+                                    name="editUbigeoCode" 
+                                    class="form-control"
+                                    [(ngModel)]="editandoCorresponsal.ubigeo.code" 
+                                    required
+                                    maxlength="6"
+                                    pattern="^[0-9]+$"
+                                    #editUbigeoCode="ngModel"
+                                    [ngClass]="{'is-invalid': editUbigeoCode.invalid && (editUbigeoCode.dirty || editUbigeoCode.touched)}"
+                                >
+                                <div *ngIf="editUbigeoCode.invalid && (editUbigeoCode.dirty || editUbigeoCode.touched)" class="invalid-feedback">
+                                    <div *ngIf="editUbigeoCode.errors?.['required']">El código ubigeo es obligatorio.</div>
+                                    <div *ngIf="editUbigeoCode.errors?.['pattern']">El código debe ser numérico.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <label class="form-label">Estado Actual</label>
+                                <div>
+                                    <span *ngIf="editandoCorresponsal.state === 'A'" class="badge bg-success fs-6"><i class="bi bi-check-circle"></i> Activo</span>
+                                    <span *ngIf="editandoCorresponsal.state === 'I'" class="badge bg-danger fs-6"><i class="bi bi-x-octagon"></i> Inactivo (Debe ser restaurado)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancelarEdicion()">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-info text-white" [disabled]="editForm.invalid" data-bs-dismiss="modal">
+                            <i class="bi bi-floppy"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

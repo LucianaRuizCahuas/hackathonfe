@@ -1,0 +1,140 @@
+/* Estilos Generales del Contenedor */
+.container {
+    max-width: 1300px; /* Ancho máximo para pantallas grandes */
+    margin-top: 30px;
+}
+
+/* Encabezados */
+h2 {
+    font-weight: 700;
+    color: #007bff; /* Color primario de Bootstrap */
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 5px;
+}
+
+/* -------------------- Tarjetas (Cards) -------------------- */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra suave para profundidad */
+    transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px); /* Pequeño efecto hover */
+}
+
+/* Estilo del Header del Formulario de Registro */
+.card-header.bg-primary {
+    background-color: #007bff !important;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Estilo del Header del Listado */
+.card-header.bg-secondary {
+    background-color: #6c757d !important;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-header h5 {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+/* -------------------- Formulario y Botones -------------------- */
+
+/* Etiquetas de formulario */
+.form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Inputs de formulario */
+.form-control, .form-select {
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+/* Estilo de los botones */
+.btn {
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-success { /* Registrar */
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-danger { /* Reporte PDF */
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-info { /* Editar (en la tabla y modal) */
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+}
+
+/* -------------------- Tabla de Listado -------------------- */
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1; /* Resalta la fila al pasar el mouse */
+}
+
+.table-dark th {
+    background-color: #343a40;
+    color: white;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* Estilo para filas inactivas (clase table-danger de Bootstrap) */
+.table-danger {
+    opacity: 0.7; /* Suaviza visualmente las filas eliminadas */
+}
+
+/* Estilo de los Badges (Estados) */
+.badge {
+    font-size: 0.85em;
+    padding: 0.5em 0.8em;
+    border-radius: 1rem;
+    font-weight: 600;
+}
+
+/* Botones de acción en la tabla */
+.table td:last-child {
+    white-space: nowrap; /* Evita que los botones se envuelvan */
+}
+
+.table .btn-sm {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* -------------------- Modal de Edición -------------------- */
+.modal-header.bg-info {
+    background-color: #17a2b8 !important;
+    color: white;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.modal-content {
+    border-radius: 8px;
+}
+
+/* Íconos */
+.bi {
+    margin-right: 5px;
+}

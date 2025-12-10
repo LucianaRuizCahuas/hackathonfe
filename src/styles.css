@@ -1,170 +1,76 @@
-/* ===== Reset ===== */
+/* ======================================================= */
+/* 1. RESET Y ESTILOS GLOBALES (CORE)                      */
+/* ======================================================= */
+
+/* Reset Box-sizing, Margin, Padding */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Fuente de tu preferencia, o quitar si usas la fuente de Bootstrap */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
 }
 
-/* ===== Body ===== */
-body {
-  background-color: #f5f6fa;
-  color: #333;
-  line-height: 1.6;
+/* Base del Body: Color de Fondo y Layout Flexbox */
+html, body {
+    /* Fondo general de la aplicación, similar a bg-light */
+    background-color: #f5f6fa; 
+    color: #333;
+    line-height: 1.6;
+    height: 100%; 
+    min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+    
+    /* Configuración Flexbox para Sticky Footer */
+    display: flex;
+    flex-direction: column;
 }
 
-/* ===== Header ===== */
-header {
-  background: linear-gradient(135deg, #1e90ff, #4a6cf7);
-  color: white;
-  padding: 15px 0;
+/* Componente raíz de Angular: Debe expandirse para empujar el footer */
+app-root {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-header .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* ======================================================= */
+/* 2. CORRECCIÓN AGRESIVA DE LAYOUT (ELIMINAR FRANJAS)     */
+/* ======================================================= */
+
+/* Anulamos cualquier margen o padding superior en los contenedores principales 
+   para eliminar la franja blanca sobre el header. */
+
+main, .container, .container-fluid {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
 }
 
-header h1 {
-  font-size: 1.8rem;
+/* Forzamos que la etiqueta header y el elemento con sticky-top 
+   se peguen al borde superior. */
+header, .custom-header, .sticky-top {
+    margin-top: 0 !important;
+    top: 0 !important;
 }
 
-header nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-weight: bold;
+/* ======================================================= */
+/* 3. ESTILOS BASE DE BOOTSTRAP (Complementos)             */
+/* ======================================================= */
+
+/* Ejemplo: Estilo base de los enlaces */
+a {
+    color: #007bff; /* Color primario de la aplicación */
+    text-decoration: none;
+    transition: color 0.3s;
 }
 
-header nav a.active,
-header nav a:hover {
-  color: #ffd700;
+a:hover {
+    color: #0056b3;
 }
 
-/* ===== Footer ===== */
-footer {
-  background: #333;
-  color: #f5f6fa;
-  text-align: center;
-  padding: 15px 0;
-  margin-top: 40px;
-}
+/* Si quieres que los contenedores tengan un padding general debajo del header, 
+   deberías aplicarlo solo a la router-outlet o a la página específica, 
+   no al .container globalmente. */
 
-/* ===== Hero section ===== */
-.hero {
-  background: url('https://source.unsplash.com/1600x400/?business,office') no-repeat center center/cover;
-  height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-text {
-  background: rgba(0, 0, 0, 0.5);
-  padding: 20px;
-  color: white;
-  text-align: center;
-}
-
-.hero-text h2 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-}
-
-.hero-text button {
-  background: #1e90ff;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  margin-top: 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.hero-text button:hover {
-  background: #4a6cf7;
-}
-
-/* ===== Cards ===== */
-.cards {
-  max-width: 1200px;
-  margin: 30px auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  padding: 0 20px;
-}
-
-.card {
-  background-color: white;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease;
-}
-
-.card:hover {
-  transform: scale(1.02);
-}
-
-.card h3 {
-  color: #1e90ff;
-  margin-bottom: 10px;
-}
-
-/* ===== Formulario CRUD ===== */
-form {
-  display: flex;
-  gap: 10px;
-  margin: 20px 0;
-}
-
-input[type="text"], input[type="email"] {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-
-input[type="text"]:focus, input[type="email"]:focus {
-  outline: none;
-  border-color: #1e90ff;
-}
-
-form button {
-  background: #1e90ff;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-form button:hover {
-  background: #4a6cf7;
-}
-
-/* ===== Tabla CRUD ===== */
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
-
-th {
-  background-color: #1e90ff;
-  color: white;
-}
-
-tr:hover {
-  background-color: #f1f1f1;
+/* Ejemplo: padding del contenido de las páginas, no del contenedor */
+.page-content-wrapper {
+    padding: 20px 0;
 }
